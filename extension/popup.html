@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Email Writing Agent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sparkle-icon">
+          <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.32 11.32l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1>AI Email Agent</h1>
+        <p>Write & improve emails with Gemini</p>
+      </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="draft-tab">Draft</button>
+      <button class="tab-btn" data-tab="editor-tab" id="nav-editor-btn">Editor</button>
+      <button class="tab-btn" data-tab="versions-tab">Versions</button>
+      <button class="tab-btn" data-tab="jobfit-tab" id="nav-jobfit-btn">Job Fit</button>
+      <button class="tab-btn" data-tab="profile-tab">Profile</button>
+    </nav>
+
+    <!-- App Content -->
+    <main class="app-content">
+      
+      <!-- TAB 1: DRAFT -->
+      <section id="draft-tab" class="tab-panel active">
+        <div class="form-group">
+          <label for="emailType">Email Type</label>
+          <select id="emailType">
+            <option value="Internship">Internship</option>
+            <option value="Job Application">Job Application</option>
+            <option value="Referral Request">Referral Request</option>
+            <option value="Follow-up">Follow-up</option>
+            <option value="Leave Request">Leave Request</option>
+            <option value="Cold Email">Cold Email</option>
+            <option value="Reply Email">Reply Email</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="tone">Tone</label>
+          <select id="tone">
+            <option value="Professional">Professional</option>
+            <option value="Formal">Formal</option>
+            <option value="Friendly">Friendly</option>
+            <option value="Confident">Confident</option>
+            <option value="Short">Short</option>
+            <option value="Detailed">Detailed</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="userInput">Your Requirement</label>
+          <textarea id="userInput" placeholder="E.g. Request extension of project deadline or apply for frontend dev role..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="contextText">Context Text (Selected Text)</label>
+          <textarea id="contextText" placeholder="Automatically filled if you highlight text on the webpage..."></textarea>
+        </div>
+
+        <button id="generateBtn" class="primary-btn">
+          <span class="btn-text">Generate Email</span>
+          <span class="spinner hidden"></span>
+        </button>
+      </section>
+
+      <!-- TAB 2: EDITOR -->
+      <section id="editor-tab" class="tab-panel">
+        <div class="editor-section">
+          <div class="form-group">
+            <label for="editorSubject">Subject</label>
+            <input type="text" id="editorSubject" placeholder="Email Subject">
+          </div>
+          
+          <div class="form-group">
+            <label for="editorBody">Body</label>
+            <textarea id="editorBody" class="large-textarea" placeholder="Generated email body will appear here. Feel free to edit!"></textarea>
+          </div>
+
+          <!-- Improvements Row -->
+          <div class="improvements-container">
+            <span class="section-tag">Improve:</span>
+            <div class="improvements-buttons">
+              <button class="improve-btn" id="improveShorter" title="Make Shorter">⚡ Shorter</button>
+              <button class="improve-btn" id="improveFormal" title="Make Formal">👔 Formal</button>
+              <button class="improve-btn" id="improveGrammar" title="Fix Grammar">✍️ Grammar</button>
+              <button class="improve-btn" id="improveFriendly" title="Make Friendly">😊 Friendly</button>
+            </div>
+          </div>
+
+          <!-- Actions Row -->
+          <div class="actions-container">
+            <button id="copyBtn" class="action-btn copy-btn">Copy Email</button>
+            <button id="insertBtn" class="action-btn insert-btn">Insert into Gmail</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: VERSIONS -->
+      <section id="versions-tab" class="tab-panel">
+        <div class="versions-header">
+          <button id="generateVersionsBtn" class="primary-btn">
+            <span class="btn-text">Generate 3 Versions</span>
+            <span class="spinner hidden"></span>
+          </button>
+          <p class="versions-tip">Generates Short, Detailed, and Confident versions of your draft requirements.</p>
+        </div>
+
+        <div id="versionsDisplay" class="versions-display hidden">
+          <!-- Accordion or cards for 3 versions -->
+          <div class="version-tabs">
+            <button class="ver-tab active" data-ver="short">Short</button>
+            <button class="ver-tab" data-ver="detailed">Detailed</button>
+            <button class="ver-tab" data-ver="confident">Confident</button>
+          </div>
+
+          <div class="version-content">
+            <div id="ver-short" class="ver-panel active">
+              <div class="ver-subject-preview"><strong>Subject:</strong> <span id="ver-short-subject">...</span></div>
+              <textarea id="ver-short-body" class="version-textarea" readonly></textarea>
+              <button class="use-ver-btn" data-ver="short">Use This Version</button>
+            </div>
+            
+            <div id="ver-detailed" class="ver-panel">
+              <div class="ver-subject-preview"><strong>Subject:</strong> <span id="ver-detailed-subject">...</span></div>
+              <textarea id="ver-detailed-body" class="version-textarea" readonly></textarea>
+              <button class="use-ver-btn" data-ver="detailed">Use This Version</button>
+            </div>
+            
+            <div id="ver-confident" class="ver-panel">
+              <div class="ver-subject-preview"><strong>Subject:</strong> <span id="ver-confident-subject">...</span></div>
+              <textarea id="ver-confident-body" class="version-textarea" readonly></textarea>
+              <button class="use-ver-btn" data-ver="confident">Use This Version</button>
+            </div>
+          </div>
+        </div>
+        
+        <div id="versionsPlaceholder" class="versions-placeholder">
+          <p>No versions generated yet. Complete the Draft tab requirements and click "Generate 3 Versions".</p>
+        </div>
+      </section>
+
+      <!-- TAB 4: JOB FIT -->
+      <section id="jobfit-tab" class="tab-panel">
+        <div id="jobfitActive" class="jobfit-active hidden">
+          <div class="jobfit-header-card">
+            <h3 id="jobfitTitle">Job Title</h3>
+            <p id="jobfitCompany">Company Name</p>
+          </div>
+
+          <div class="score-circle-container">
+            <svg class="score-ring" width="100" height="100">
+              <circle class="score-ring-bg" cx="50" cy="50" r="40" />
+              <circle class="score-ring-progress" id="jobfitScoreRing" cx="50" cy="50" r="40" />
+            </svg>
+            <div class="score-text">
+              <span id="jobfitScoreVal">0</span>%
+            </div>
+            <div class="score-label">Fit Match</div>
+          </div>
+
+          <div class="jobfit-details">
+            <label>Fit Analysis</label>
+            <div id="jobfitAnalysis" class="analysis-box">Analyzing your profile match...</div>
+            
+            <div class="skills-badges-container">
+              <div class="skills-badge-column">
+                <label class="green-label">Matching Skills</label>
+                <div id="jobfitMatchingSkills" class="badges-grid"></div>
+              </div>
+              <div class="skills-badge-column">
+                <label class="red-label">Missing Skills</label>
+                <div id="jobfitMissingSkills" class="badges-grid"></div>
+              </div>
+            </div>
+
+            <label>Recommendations</label>
+            <ul id="jobfitRecommendations" class="rec-list"></ul>
+            
+            <button id="jobfitCreatePitchBtn" class="primary-btn">
+              <span class="btn-text">Create Pitch/Email for this Job</span>
+              <span class="spinner hidden"></span>
+            </button>
+          </div>
+        </div>
+
+        <div id="jobfitPlaceholder" class="jobfit-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="placeholder-icon">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+          <p>Please open a job description page on **LinkedIn** to analyze your fit and get recommendations!</p>
+          <button id="jobfitRetryBtn" class="retry-btn">Check Active Page</button>
+        </div>
+      </section>
+
+      <!-- TAB 5: PROFILE -->
+      <section id="profile-tab" class="tab-panel">
+        <div class="profile-scroll">
+          <!-- Resume Upload Section -->
+          <div class="resume-upload-section">
+            <label>Parse Resume (PDF, DOCX, TXT)</label>
+            <div class="upload-dropzone" id="uploadDropzone">
+              <span class="upload-icon">📄</span>
+              <span class="upload-text">Click to Upload Resume</span>
+              <input type="file" id="resumeFileInput" accept=".pdf,.docx,.txt" class="hidden-file-input">
+            </div>
+            <div id="uploadStatus" class="upload-status hidden">
+              <span class="spinner inline-spinner"></span>
+              <span id="uploadStatusText">Parsing resume...</span>
+            </div>
+          </div>
+
+          <div class="form-group inline">
+            <label for="profName">Name</label>
+            <input type="text" id="profName" placeholder="Your Full Name">
+          </div>
+
+          <div class="form-group inline">
+            <label for="profEmail">Email</label>
+            <input type="text" id="profEmail" placeholder="yourname@gmail.com">
+          </div>
+
+          <div class="form-group inline">
+            <label for="profDegree">Degree</label>
+            <input type="text" id="profDegree" placeholder="E.g. B.S. in Computer Science">
+          </div>
+
+          <div class="form-group">
+            <label for="profSkills">Skills</label>
+            <input type="text" id="profSkills" placeholder="E.g. React, Python, Node.js, AWS (comma separated)">
+          </div>
+
+          <div class="form-group">
+            <label for="profProjects">Projects</label>
+            <textarea id="profProjects" class="small-textarea" placeholder="E.g. Portfolio Website: NextJS app; Chatbot: Python NLP model..."></textarea>
+          </div>
+
+          <div class="form-group inline">
+            <label for="profGithub">GitHub</label>
+            <input type="url" id="profGithub" placeholder="https://github.com/username">
+          </div>
+
+          <div class="form-group inline">
+            <label for="profLinkedin">LinkedIn</label>
+            <input type="url" id="profLinkedin" placeholder="https://linkedin.com/in/username">
+          </div>
+
+          <div class="form-group">
+            <label for="profSummary">Resume Summary</label>
+            <textarea id="profSummary" class="small-textarea" placeholder="Provide a brief summary of your background, experience, or career goals."></textarea>
+          </div>
+
+          <button id="saveProfileBtn" class="save-btn">Save Profile Memory</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Status Toast / Alert -->
+    <div id="statusAlert" class="status-alert hidden">
+      <span id="statusMessage"></span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

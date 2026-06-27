@@ -1,0 +1,13 @@
+# Python caching
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment configurations
+.env
+
+# Virtual environment
+venv/
+.venv/
+env/
+ENV/
